@@ -1,0 +1,17 @@
+flowchart TD
+    User[User]
+    Orchestrator[Orchestrator]
+    AgentA[Agent A]
+    AgentB[Agent B]
+    LangModelAPI[Language Model API]
+
+    User -->|Submit Task| Orchestrator
+    Orchestrator -->|Assign Subtask 1| AgentA
+    Orchestrator -->|Assign Subtask 2| AgentB
+    AgentA -->|Query| LangModelAPI
+    AgentB -->|Query| LangModelAPI
+    LangModelAPI -->|Result| AgentA
+    LangModelAPI -->|Result| AgentB
+    AgentA -->|Subtask Result| Orchestrator
+    AgentB -->|Subtask Result| Orchestrator
+    Orchestrator -->|Final Result| User

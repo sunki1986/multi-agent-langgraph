@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant User
+    participant Orchestrator
+    participant AgentA
+    participant AgentB
+    participant LangModelAPI
+
+    User->>Orchestrator: Submit task/request
+    Orchestrator->>AgentA: Assign subtask 1
+    Orchestrator->>AgentB: Assign subtask 2
+    AgentA->>LangModelAPI: Query for information/action
+    AgentB->>LangModelAPI: Query for information/action
+    LangModelAPI-->>AgentA: Return result
+    LangModelAPI-->>AgentB: Return result
+    AgentA->>Orchestrator: Send result/subtask completion
+    AgentB->>Orchestrator: Send result/subtask completion
+    Orchestrator->>User: Return final result/response
